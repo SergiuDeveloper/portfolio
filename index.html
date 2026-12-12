@@ -2,826 +2,545 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      document.documentElement.classList.add("js");
+      (function () {
+        var t = localStorage.getItem("theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title id="page-title">
-      Sergiu Nistor - ML Researcher
-    </title>
+    <title>Sergiu Nistor - Senior Software Engineer &amp; AI Researcher</title>
     <meta
       name="description"
-      content="Sergiu Nistor - Independent AI Researcher focused on NLP, LLMs, AI safety, Neuro-Symbolic AI. I'm drawn to the unsolved parts of the field, where the science is still being written and the engineering hasn't caught up yet, and building the systems that make those ideas real."
+      content="Sergiu Nistor - Senior software engineer (ex-Amazon) and independent AI researcher working on AI safety and neuro-symbolic AI. Creator of OpenAristotle, an open, fully symbolic knowledge base for verifiable AI reasoning."
     />
+    <meta property="og:title" content="Sergiu Nistor - Senior Software Engineer & AI Researcher" />
+    <meta
+      property="og:description"
+      content="Senior software engineer (ex-Amazon) and independent AI researcher working on AI safety and neuro-symbolic AI."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sergiu-nistor.com/" />
+    <meta property="og:image" content="https://sergiu-nistor.com/assets/personal-photo.png" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="style.css" />
+
     <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="assets/favicon/favicon-16x16.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="assets/favicon/favicon-32x32.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="assets/favicon/apple-touch-icon.png"
-    />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="assets/favicon/site.webmanifest" />
-	
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sergiu Nistor",
+        "url": "https://sergiu-nistor.com/",
+        "jobTitle": "Senior Software Engineer and AI Researcher",
+        "knowsAbout": ["AI Safety", "Neuro-Symbolic AI", "Large Language Models", "Software Engineering"],
+        "sameAs": [
+          "https://github.com/SergiuDeveloper",
+          "https://www.linkedin.com/in/sergiu-nistor/",
+          "https://scholar.google.com/citations?user=jy6BWNoAAAAJ",
+          "https://sergiunistor.substack.com/",
+          "https://x.com/sergiunistor_ai"
+        ]
+      }
+    </script>
   </head>
   <body>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TLNRM1FZ0E"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-TLNRM1FZ0E');
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-TLNRM1FZ0E");
     </script>
 
     <!-- NAVBAR -->
-    <nav class="navbar">
+    <header class="navbar">
       <div class="nav-inner">
-        <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#papers">Papers</a></li>
-          <li><a href="#education">Education</a></li>
-	  <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#certifications">Certifications</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+        <a href="#top" class="nav-brand">Sergiu Nistor</a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
+          <i class="fa-solid fa-moon icon-moon"></i><i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        </div>
       </div>
-    </nav>
+    </header>
 
-    <main>
-      <!-- ABOUT -->
-      <section id="about" class="section about-section">
-        <div class="container about-grid">
-          <div class="about-text">
-            <h1 id="about-name"></h1>
-            <p class="about-title">
-              Independent AI Researcher
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <p class="eyebrow">Senior Software Engineer &middot; AI Researcher</p>
+            <h1>Sergiu Nistor</h1>
+            <p class="hero-lead">
+              I build production AI systems and research how to make language models
+              <span class="accent">verifiable and safe</span>.
             </p>
-            <p class="about-bio">
-              Independent AI Researcher focused on NLP, LLMs, AI safety, Neuro-Symbolic AI. I'm drawn to the unsolved parts of the field,
-              where the science is still being written and the engineering
-              hasn't caught up yet, and building the systems that make those
-              ideas real.
+            <p class="hero-bio">
+              Senior software engineer with experience at Amazon and at fast-moving AI startups, where I lead
+              agentic AI work. As an independent researcher I work on <b>AI safety</b> and
+              <b>neuro-symbolic AI</b>.
             </p>
-            <div class="about-links">
-              <a id="link-linkedin" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-			  <a id="link-scholar" target="_blank" rel="noopener"><i class="fa-solid fa-graduation-cap"></i> Scholar</a>
-              <a id="link-github" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
-              <a id="link-blog" target="_blank" rel="noopener"><i class="fa-solid fa-blog"></i> Blog</a>
-              <a id="link-calendly" target="_blank" rel="noopener"><i class="fa-regular fa-calendar"></i> Calendly</a>
-              <a id="link-email"><i class="fa-regular fa-envelope"></i> Email</a>
+            <ul class="hero-chips">
+              <li><i class="fa-solid fa-shield-halved"></i> AI Safety</li>
+              <li><i class="fa-solid fa-diagram-project"></i> Neuro-Symbolic AI</li>
+              <li><i class="fa-solid fa-language"></i> Natural Language Processing</li>
+              <li><i class="fa-solid fa-brain"></i> Large Language Models</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="assets/resume.pdf" target="_blank" rel="noopener"
+                ><i class="fa-solid fa-file-arrow-down"></i> Resume</a
+              >
+              <a class="btn" id="link-email"><i class="fa-regular fa-envelope"></i> Email</a>
+              <a class="btn btn-icon" id="link-github" target="_blank" rel="noopener" aria-label="GitHub"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+              <a class="btn btn-icon" id="link-linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"
+                ><i class="fa-brands fa-linkedin"></i
+              ></a>
+              <a class="btn btn-icon" id="link-x" target="_blank" rel="noopener" aria-label="X (Twitter)"
+                ><i class="fa-brands fa-x-twitter"></i
+              ></a>
+              <a class="btn btn-icon" id="link-scholar" target="_blank" rel="noopener" aria-label="Google Scholar"
+                ><i class="fa-solid fa-graduation-cap"></i
+              ></a>
+              <a class="btn btn-icon" id="link-blog" target="_blank" rel="noopener" aria-label="Blog"
+                ><i class="fa-solid fa-pen-nib"></i
+              ></a>
+              <a class="btn btn-icon" id="link-calendly" target="_blank" rel="noopener" aria-label="Book a call"
+                ><i class="fa-regular fa-calendar"></i
+              ></a>
             </div>
           </div>
-          <div class="about-photo">
-            <img src="assets/personal-photo.png" alt="My Photo" />
+          <div class="hero-photo">
+            <img src="assets/personal-photo.png" alt="Sergiu Nistor" />
           </div>
         </div>
       </section>
 
-      <!-- PAPERS -->
-      <section id="papers" class="section section-alt">
+      <!-- FEATURED: OPENARISTOTLE -->
+      <section class="section featured-section reveal">
         <div class="container">
-          <h2 class="section-title">Papers</h2>
-          <ol class="pub-list">
-	    <li class="pub-item">
-              <div class="pub-title">
-                <a href="assets/publications/Towards_Fully_Symbolic_Reasoning_and_Knowledge_Representation.pdf" target="_blank" rel="noopener">Towards Fully Symbolic Knowledge Representation and Reasoning with Large Language Models: An Empirical Study of Formalisms for Neuro-Symbolic Question Answering</a>
-              </div>
-              <div class="pub-authors"><b>Sergiu Nistor</b></div>
-            </li>
-
-            <li class="pub-item">
-              <div class="pub-title">
-                <a href="assets/publications/DEX.pdf" target="_blank" rel="noopener">DEX: Data-Emergent Experts for Capability Ablation in Large Language Models</a>
-              </div>
-              <div class="pub-authors"><b>Sergiu Nistor</b></div>
-              <div class="pub-venue">Romania AI Days 2026 (Poster)</div>
-            </li>
-
-            <li class="pub-item">
-              <div class="pub-title">
-                <a href="assets/publications/ReViB.pdf" target="_blank" rel="noopener">ReViB: Mitigating Hallucinations in Large Vision-Language Models via Recovered Visual Bias Contrastive Decoding</a>
-              </div>
-              <div class="pub-authors"><b>Sergiu Nistor</b></div>
-              <div class="pub-venue">EMNLP 2026 UncertaiNLP Workshop (Poster)</div>
-            </li>
-
-		<li class="pub-item">
-              <div class="pub-title">
-                <a
-                  href="assets/publications/LUCiD.pdf"
-                  target="_blank"
-                  rel="noopener"
-                  >LUCiD: Mitigating Hallucinations in Large Language Models with Learned Unilayer Contrastive Decoding</a
-                >
-              </div>
-	            <div class="pub-authors"><b>Sergiu Nistor</b>, Yuhan Ma, Krishna Jha, Allen Lu, Mohammed Mahfoud</div>
-		    <div class="pub-venue">AAAI 2027 SPF-LLM Workshop (Poster)</div>
-            </li>
-
-		<li class="pub-item">
-              <div class="pub-title">
-                <a
-                  href="assets/publications/U-ResBM.pdf"
-                  target="_blank"
-                  rel="noopener"
-                  >U-ResBM: Rank-Decreasing Skip Connections for Communication-Efficient Pipeline Parallelism</a
-                >
-              </div>
-	            <div class="pub-authors"><b>Sergiu Nistor</b></div>
-            </li>
-
-	          <li class="pub-item">
-              <div class="pub-title">
-                <a
-                  href="assets/publications/Halfway_Speculative_Decoding.pdf"
-                  target="_blank"
-                  rel="noopener"
-                  >Halfway Speculative Decoding: Direct Acceptance Rate Optimization with
-Joint Drafter-Target Training</a
-                >
-              </div>
-	            <div class="pub-authors"><b>Sergiu Nistor</b></div>
-            </li>
-
-            <li class="pub-item">
-              <div class="pub-title">
-                <a
-                  href="https://openaccess.thecvf.com/content/CVPR2023W/NTIRE/html/Conde_Efficient_Deep_Models_for_Real-Time_4K_Image_Super-Resolution._NTIRE_2023_CVPRW_2023_paper.html"
-                  target="_blank"
-                  rel="noopener"
-                  >Efficient Deep Models for Real-Time 4K Image
-                  Super-Resolution</a
-                >
-              </div>
-              <div class="pub-authors">
-                Marcos V. Conde, Eduard Zamfir, Radu Timofte, <b>Sergiu Nistor</b>, and others
-              </div>
-              <div class="pub-venue">CVPR, NTIRE</div>
-            </li>
-
-            <li class="pub-item">
-              <div class="pub-title">
-                <a
-                  href="assets/publications/Efficient_Deep_Single_Image_Super_Resolution_on_Mobile_Devices.pdf"
-                  target="_blank"
-                  rel="noopener"
-                  >Efficient Deep Single-Image Super-Resolution on Mobile
-                  Devices <i>(Master's Thesis)</i></a
-                >
-              </div>
-              <div class="pub-authors"><b>Sergiu Nistor</b>, <i>supervised by Prof. Dr. Radu Timofte</i></div>
-            </li>
-
-            <li class="pub-item">
-              <div class="pub-title">
-                <a
-                  href="assets/publications/Resource_Streaming_Using_A_P2P_Architecture.pdf"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Resource Streaming using a Peer-to-Peer Architecture <i>(Bachelor's Thesis)</i></a
-                >
-              </div>
-              <div class="pub-authors"><b>Sergiu Nistor</b>, <i>supervised by Prof. Dr. Lenuta Alboaie</i></div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- EDUCATION -->
-      <section id="education" class="section section">
-        <div class="container">
-          <h2 class="section-title">Education</h2>
-          <div class="edu-grid">
-            <div class="edu-item">
-              <div class="edu-degree">M.S. in Computer Science</div>
-              <div class="edu-date">2021 - 2023</div>
-              <div class="edu-school">University of Iasi</div>
-              <p class="edu-thesis">
-                <span class="edu-thesis-label">Thesis:</span>
-                <em
-                  >Efficient Deep Single-Image Super-Resolution on Mobile
-                  Devices</em
-                ><br/>
-                <span class="edu-thesis-label">Supervisor:</span>
-                <em>Prof. Dr. Radu Timofte</em><br/>
-                A study on deep learning-based methods for efficient mobile
-                SISR across multiple upscaling factors (×2, ×3, ×4), optimizing
-                first for PSNR then perceptual loss. Architectures were kept
-                deliberately shallow to minimize inference time, compensating
-                through increased width to maximize GPU parallelism.
-              </p>
+          <div class="featured">
+            <div class="featured-head">
+              <span class="featured-label"><i class="fa-solid fa-star"></i> Featured open-source project</span>
+              <h2>OpenAristotle</h2>
+              <p class="featured-tagline">Verifiable reasoning for AI agents</p>
             </div>
-
-            <div class="edu-item">
-              <div class="edu-degree">B.S. in Computer Science</div>
-              <div class="edu-date">2017 - 2021</div>
-              <div class="edu-school">University of Iasi</div>
-              <p class="edu-thesis">
-                <span class="edu-thesis-label">Thesis:</span>
-                <em>Resource Streaming using a Peer-to-Peer Architecture</em><br/>
-                <span class="edu-thesis-label">Supervisor:</span>
-                <em>Prof. Dr. Lenuta Alboaie</em><br/>
-                Proposed a decentralized P2P resource streaming framework with
-                no imposed hierarchy, eliminating single points of failure and
-                reducing privacy risk. The architecture uses locality-aware
-                distributed hash tables (LDHTs) for per-node network state and a
-                custom epidemic protocol for network-wide information
-                propagation.
-              </p>
+            <p class="featured-desc">
+              An open, <b>fully symbolic knowledge base</b>. LLM agents translate Wikipedia articles into logical
+              facts; a logic engine (SWI-Prolog), not the model, derives every answer, including multi-hop questions
+              that chain facts across articles. Each answer traces back to the exact article revision it came from,
+              and a wrong fact is fixed in one place, with no retraining.
+            </p>
+            <div class="featured-stats">
+              <div class="stat"><span class="stat-num">0.97</span><span class="stat-label">F1 on 705 held-out questions</span></div>
+              <div class="stat"><span class="stat-num">0.86</span><span class="stat-label">for RAG on the same questions</span></div>
+              <div class="stat"><span class="stat-num">0.79</span><span class="stat-label">for the model alone</span></div>
+            </div>
+            <div class="featured-why">
+              <div class="why-col">
+                <h3><i class="fa-solid fa-lightbulb"></i> Why it matters for LLMs</h3>
+                <p>
+                  LLMs keep what they know in their weights: you cannot see why they answer what they do, you cannot
+                  fix one fact without retraining, and when they do not know, they guess. OpenAristotle moves knowledge
+                  out of the weights into plain logical facts and leaves the model only translation. Reasoning becomes a
+                  proof, every answer cites its sources, a correction is one edit, and the system stays silent instead of
+                  hallucinating. Because today's models can write knowledge down as logic reliably, agents can build it
+                  at scale, a job that used to take experts decades.
+                </p>
+              </div>
+              <div class="why-col">
+                <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Learned, not hand-designed, semantics</h3>
+                <p>
+                  How facts are shaped decides what can be answered, so the representation itself is learned. One model
+                  encodes articles from a written description of the formalism, a second answers training questions over
+                  the result, and a third rewrites the description from the failures; a rewrite is kept only if it scores
+                  higher. Starting from the best of 14 formalisms, this raised F1 on unseen multi-hop questions
+                  (MoreHopQA) from 0.787 to 0.862.
+                </p>
+              </div>
+            </div>
+            <ul class="featured-points">
+              <li><i class="fa-solid fa-check"></i> No answers from model memory: an empty answer instead of a guess</li>
+              <li><i class="fa-solid fa-check"></i> Deterministic, auditable and sandboxed read-only queries</li>
+              <li><i class="fa-solid fa-check"></i> Public API and MCP server, so agents can query facts and cite them</li>
+            </ul>
+            <div class="card-tags">
+              <span class="tag">Neuro-Symbolic AI</span>
+              <span class="tag">AI Safety</span>
+              <span class="tag">Prolog</span>
+              <span class="tag">Learned Semantics</span>
+              <span class="tag">Knowledge Representation</span>
+              <span class="tag">LLM Agents</span>
+              <span class="tag">MCP</span>
+            </div>
+            <div class="featured-actions">
+              <a class="btn btn-primary" href="https://open-aristotle.com" target="_blank" rel="noopener"
+                ><i class="fa-solid fa-globe"></i> open-aristotle.com</a
+              >
+              <a class="btn" href="https://github.com/SergiuDeveloper/OpenAristotle" target="_blank" rel="noopener"
+                ><i class="fa-brands fa-github"></i> Source</a
+              >
+              <a
+                class="btn"
+                href="assets/publications/Towards_Fully_Symbolic_Reasoning_and_Knowledge_Representation.pdf"
+                target="_blank"
+                rel="noopener"
+                ><i class="fa-solid fa-file-lines"></i> Paper</a
+              >
             </div>
           </div>
         </div>
       </section>
 
       <!-- EXPERIENCE -->
-      <section id="experience" class="section-alt">
+      <section id="experience" class="section reveal">
         <div class="container">
           <h2 class="section-title">Experience</h2>
           <div class="timeline">
-            <div class="timeline-item">
+            <article class="timeline-item">
               <div class="timeline-header">
-                <span class="timeline-role">Independent AI Researcher</span>
+                <div>
+                  <h3 class="timeline-role">Independent AI Researcher</h3>
+                  <div class="timeline-company">AI safety &middot; neuro-symbolic AI &middot; hallucinations &middot; LLM efficiency</div>
+                </div>
                 <span class="timeline-date">2025 - Present</span>
               </div>
-              <div class="timeline-desc">                <ul>
-                  <li>Authored <b>DEX (Data-Emergent Experts)</b>, a dense MoE-inspired architecture with an embedding-based router that clusters the training corpus by document meaning and assigns each cluster its own expert, weighted by softmax similarity to cluster centroids, enabling on-demand capability removal by zeroing target experts while preserving retained knowledge</li>
-                  <li>Authored <b>ReViB (Recovered Visual Bias)</b>, a training-free contrastive decoding method that inverts an LVLM's visual encoding back into image space via unCLIP to recover and subtract the model's statistical bias, reducing object and attribute hallucination</li>
-		  <li>Authored <b>U-ResBM (U-Shaped Residual Bottleneck Models)</b>, a pipeline-parallel architecture that restores high-rank information flow across compressed stage boundaries via long-range residuals between mirrored stages, whose rank scales with the span so transfers arrive just in time</li>
-                  <li>Authored <b>Halfway Speculative Decoding</b>, proposing joint drafter-target training via LK loss optimization with cross-entropy regularization on the target, achieving competitive draft acceptance metrics using only 9% of the training data required by prior approaches</li>
-                  <li>Reviewer for:
-                    <ul>
-                      <li>NeurIPS 2026 NewInML Workshop</li>
-                      <li>NeurIPS 2026 ATTRIB Workshop</li>
-                      <li>NeurIPS 2026 AI4GOOD Workshop</li>
-		      <li>AAAI 2027 DAI Workshop</li>
-            	      <li>AAAI 2027 SPF-LLM Workshop</li>
-            	      <li>AAAI 2027 DiMiGenAIS Workshop</li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </div>
+              <ul class="timeline-desc">
+                <li><b><a href="assets/publications/Towards_Fully_Symbolic_Reasoning_and_Knowledge_Representation.pdf" target="_blank" rel="noopener">Towards Fully Symbolic Knowledge Representation and Reasoning with Large Language Models</a>:</b> a fully symbolic pipeline in which LLMs only translate (a corpus into a Prolog knowledge base, each question into a query), so every answer is a proof traceable to source facts. 0.97 F1 on held-out questions vs 0.86 for RAG; the representation itself is learned. The basis of <a href="https://open-aristotle.com" target="_blank" rel="noopener">OpenAristotle</a></li>
+                <li><b><a href="assets/publications/DEX.pdf" target="_blank" rel="noopener">DEX: Data-Emergent Experts</a></b> <span class="venue">AAAI 2027 DiMiGenAIS Workshop &middot; Romania AI Days 2026</span><br />A dense MoE-style architecture whose experts follow meaning clusters of the training corpus, so a capability can be removed on demand while retained knowledge is preserved</li>
+                <li><b><a href="assets/publications/ReViB.pdf" target="_blank" rel="noopener">ReViB: Recovered Visual Bias Contrastive Decoding</a></b> <span class="venue">EMNLP 2026 UncertaiNLP Workshop</span><br />A training-free method that reconstructs a vision-language model's visual bias in image space via unCLIP and subtracts it while decoding, reducing object and attribute hallucinations</li>
+                <li><b><a href="assets/publications/LUCiD.pdf" target="_blank" rel="noopener">LUCiD: Learned Unilayer Contrastive Decoding</a></b> <span class="venue">AAAI 2027 SPF-LLM Workshop</span><br />A single lightweight probe on one middle layer, reusing the frozen LM head, yields a premature distribution that is contrasted with the final layer under a learned gate to reduce LLM hallucinations</li>
+                <li><b><a href="assets/publications/U-ResBM.pdf" target="_blank" rel="noopener">U-ResBM: U-Shaped Residual Bottleneck Models</a></b><br />A pipeline-parallel architecture that compresses activations between stages and restores high-rank information flow through long-range residuals between mirrored stages, cutting inter-device communication</li>
+                <li><b><a href="assets/publications/Halfway_Speculative_Decoding.pdf" target="_blank" rel="noopener">Halfway Speculative Decoding</a></b><br />Joint drafter-target training that optimizes acceptance rate directly (LK loss with cross-entropy regularization on the target), matching prior acceptance metrics with 9% of their training data</li>
+                <li>Reviewer for NeurIPS 2026 workshops (NewInML, ATTRIB, AI4GOOD) and AAAI 2027 workshops (DAI, SPF-LLM, DiMiGenAIS)</li>
+              </ul>
+            </article>
 
-            <div class="timeline-item">
+            <article class="timeline-item">
               <div class="timeline-header">
-                <span class="timeline-role">Senior Software Engineer</span>
+                <div>
+                  <h3 class="timeline-role">Senior Software / AI Engineer</h3>
+                  <div class="timeline-company">Spotted Zebra</div>
+                </div>
                 <span class="timeline-date">2024 - Present</span>
               </div>
-              <div class="timeline-company">Spotted Zebra</div>
-              <div class="timeline-desc">
-                Designed and shipped agentic AI systems across the full stack, from architecture through production:
-                <ul>
-		  <li>Designed and shipped the company's MCP server end-to-end, including the architecture, implementation and OAuth authentication.</li>
-        	  <li>Drove key parts of the enterprise adoption plan by designing maintainable, high-performance solutions.</li>
-                  <li>Built agentic AI pipelines end-to-end, including monitoring and observability</li>
-                  <li>Played a major role in the company's agentic AI transition, contributing to technical direction and architecture decisions</li>
-                  <li>Implemented embedding model-based semantic indexing and retrieval systems</li>
-                  <li>Actively consulted on AI and data science decisions, shaping how the team approached and integrated intelligent systems</li>
-                </ul>
-              </div>
-            </div>
+              <ul class="timeline-desc">
+                <li>Designed, built and shipped the company's <b>MCP server</b> end-to-end (architecture, implementation and OAuth authentication), letting AI assistants and agents work directly with the platform</li>
+                <li>Led the design and delivery of <b>agentic AI pipelines</b> from prototype to production, including monitoring and observability; a core contributor to the company's move to agentic AI</li>
+                <li>Delivered key parts of the <b>enterprise adoption plan</b> with maintainable, high-performance services</li>
+                <li>Built semantic indexing and retrieval on embedding models</li>
+                <li>Shaped technical direction and architecture for AI integration, and acted as the go-to advisor on AI and data science decisions across engineering</li>
+              </ul>
+            </article>
 
-            <div class="timeline-item">
+            <article class="timeline-item">
               <div class="timeline-header">
-                <span class="timeline-role">Software Development/DevOps Engineer</span>
+                <div>
+                  <h3 class="timeline-role">Software Development / DevOps Engineer</h3>
+                  <div class="timeline-company">Amazon</div>
+                </div>
                 <span class="timeline-date">2021 - 2023</span>
               </div>
-              <div class="timeline-company">Amazon</div>
-              <div class="timeline-desc">
-                Built and maintained the data infrastructure and pipelines powering a deep learning system serving millions of users worldwide:
-                <ul>
-                  <li>Handled massive data volumes across distributed systems, ensuring data quality, feature reliability, and pipeline integrity that models directly depended on</li>
-                  <li>Actively consulted the ML team on causality analysis algorithms and contributing technical input throughout the model design and development process</li>
-                  <li>Managed complex DevOps workflows and large-scale deployment pipelines for global production systems</li>
-                </ul>
-              </div>
-            </div>
+              <ul class="timeline-desc">
+                <li>Built and operated the data infrastructure and pipelines behind a deep learning system <b>serving millions of users worldwide</b></li>
+                <li>Processed large data volumes across distributed systems, owning the data quality, feature reliability and pipeline integrity the models depended on</li>
+                <li>Advised the ML team on causality analysis algorithms and contributed to model design and development</li>
+                <li>Ran large-scale deployment pipelines and DevOps workflows for global production systems</li>
+              </ul>
+            </article>
 
-            <div class="timeline-item">
+            <article class="timeline-item">
               <div class="timeline-header">
-                <span class="timeline-role">Intern Software Development/DevOps Engineer</span>
-                <span class="timeline-date">2020 - 2020</span>
+                <div>
+                  <h3 class="timeline-role">Software Development / DevOps Engineer Intern</h3>
+                  <div class="timeline-company">Amazon</div>
+                </div>
+                <span class="timeline-date">2020</span>
               </div>
-              <div class="timeline-company">Amazon</div>
-              <div class="timeline-desc">
-                Designed and built an AI chatbot capable of knowledge retrieval and contextual answer formulation, delivered end-to-end:
-                <ul>
-                  <li>Architected a scalable, production-grade system from scratch, owning the full pipeline from design through deployment</li>
-                </ul>
+              <ul class="timeline-desc">
+                <li>Designed and built an AI chatbot that retrieves knowledge and composes context-aware answers, owning it from design to deployment as a scalable, production-grade system</li>
+              </ul>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Software Development Engineer Intern</h3>
+                  <div class="timeline-company">Bentley Systems</div>
+                </div>
+                <span class="timeline-date">2018</span>
               </div>
-            </div>
+              <ul class="timeline-desc">
+                <li>Built from scratch the automated end-to-end test suite for LARS Bridge, a core Bentley CAD application, and owned it through to full coverage of all major user workflows</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="research" class="section section-alt reveal">
+        <div class="container">
+          <h2 class="section-title">Research</h2>
+          <ol class="pub-list">
+            <li class="pub-item">
+              <div class="pub-meta"><span class="pub-topic">Neuro-symbolic AI</span></div>
+              <a class="pub-title" href="assets/publications/Towards_Fully_Symbolic_Reasoning_and_Knowledge_Representation.pdf" target="_blank" rel="noopener">Towards Fully Symbolic Knowledge Representation and Reasoning with Large Language Models: An Empirical Study of Formalisms for Neuro-Symbolic Question Answering</a>
+              <div class="pub-authors"><b>Sergiu Nistor</b></div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-meta"><span class="pub-topic">AI safety</span><span class="pub-venue">AAAI 2027 DiMiGenAIS Workshop &middot; Romania AI Days 2026 &middot; Posters</span></div>
+              <a class="pub-title" href="assets/publications/DEX.pdf" target="_blank" rel="noopener">DEX: Data-Emergent Experts for Capability Ablation in Large Language Models</a>
+              <div class="pub-authors"><b>Sergiu Nistor</b></div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-meta"><span class="pub-topic">Hallucinations</span><span class="pub-venue">EMNLP 2026 UncertaiNLP Workshop &middot; Poster</span></div>
+              <a class="pub-title" href="assets/publications/ReViB.pdf" target="_blank" rel="noopener">ReViB: Mitigating Hallucinations in Large Vision-Language Models via Recovered Visual Bias Contrastive Decoding</a>
+              <div class="pub-authors"><b>Sergiu Nistor</b></div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-meta"><span class="pub-topic">Hallucinations</span><span class="pub-venue">AAAI 2027 SPF-LLM Workshop &middot; Poster</span></div>
+              <a class="pub-title" href="assets/publications/LUCiD.pdf" target="_blank" rel="noopener">LUCiD: Mitigating Hallucinations in Large Language Models with Learned Unilayer Contrastive Decoding</a>
+              <div class="pub-authors"><b>Sergiu Nistor</b>, Yuhan Ma, Krishna Jha, Allen Lu, Mohammed Mahfoud</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-meta"><span class="pub-topic">Efficiency</span></div>
+              <a class="pub-title" href="assets/publications/U-ResBM.pdf" target="_blank" rel="noopener">U-ResBM: Rank-Decreasing Skip Connections for Communication-Efficient Pipeline Parallelism</a>
+              <div class="pub-authors"><b>Sergiu Nistor</b></div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-meta"><span class="pub-topic">Efficiency</span></div>
+              <a class="pub-title" href="assets/publications/Halfway_Speculative_Decoding.pdf" target="_blank" rel="noopener">Halfway Speculative Decoding: Direct Acceptance Rate Optimization with Joint Drafter-Target Training</a>
+              <div class="pub-authors"><b>Sergiu Nistor</b></div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-meta"><span class="pub-topic">Computer vision</span><span class="pub-venue">CVPR 2023 NTIRE Workshop</span></div>
+              <a class="pub-title" href="https://openaccess.thecvf.com/content/CVPR2023W/NTIRE/html/Conde_Efficient_Deep_Models_for_Real-Time_4K_Image_Super-Resolution._NTIRE_2023_CVPRW_2023_paper.html" target="_blank" rel="noopener">Efficient Deep Models for Real-Time 4K Image Super-Resolution</a>
+              <div class="pub-authors">Marcos V. Conde, Eduard Zamfir, Radu Timofte, <b>Sergiu Nistor</b>, and others</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-meta"><span class="pub-topic">Master's thesis</span></div>
+              <a class="pub-title" href="assets/publications/Efficient_Deep_Single_Image_Super_Resolution_on_Mobile_Devices.pdf" target="_blank" rel="noopener">Efficient Deep Single-Image Super-Resolution on Mobile Devices</a>
+              <div class="pub-authors"><b>Sergiu Nistor</b>, supervised by Prof. Dr. Radu Timofte</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-meta"><span class="pub-topic">Bachelor's thesis</span></div>
+              <a class="pub-title" href="assets/publications/Resource_Streaming_Using_A_P2P_Architecture.pdf" target="_blank" rel="noopener">Resource Streaming using a Peer-to-Peer Architecture</a>
+              <div class="pub-authors"><b>Sergiu Nistor</b>, supervised by Prof. Dr. Lenuta Alboaie</div>
+            </li>
+          </ol>
         </div>
       </section>
 
       <!-- PROJECTS -->
-      <!-- Social preview generated with https://socialify.git.ci/ -->
-      <section id="projects" class="section section">
+      <section id="projects" class="section reveal">
         <div class="container">
-          <h2 class="section-title">Projects</h2>
+          <h2 class="section-title">Open Source</h2>
           <div class="card-grid">
-            <a
-              class="card"
-              href="https://github.com/SergiuDeveloper/yoro-full-pretraining"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="card-preview-wrap">
-                <img
-                  class="card-preview"
-                  src="assets/projects/yoro-full-pretraining.png"
-                  alt="yoro-full-pretraining"
-                />
-                <div class="card-gh-badge">
-                  <svg viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"
-                    />
-                  </svg>
-                  <span class="card-gh-arrow">&#8594;</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span class="tag">Research</span>
-                  <span class="tag">LLMs</span>
-                  <span class="tag">Transformers</span>
-                  <span class="tag">Pretraining</span>
-                  <span class="tag">Distributed Training</span>
-                  <span class="tag">Inference</span>
-                  <span class="tag">DeepSpeed</span>
-                  <span class="tag">PyTorch</span>
-                </div>
-              </div>
+            <a class="card card-wide" href="https://github.com/SergiuDeveloper/OpenAristotle" target="_blank" rel="noopener">
+              <div class="card-head"><h3>OpenAristotle</h3><i class="fa-brands fa-github"></i></div>
+              <p>Open, fully symbolic knowledge base for verifiable AI reasoning. LLM agents turn Wikipedia into logical facts; SWI-Prolog derives every answer and traces it to its source. API and MCP server included.</p>
+              <div class="card-tags"><span class="tag">Neuro-Symbolic AI</span><span class="tag">AI Safety</span><span class="tag">Prolog</span><span class="tag">MCP</span></div>
             </a>
 
-            <a
-              class="card"
-              href="https://github.com/SergiuDeveloper/yoro-finetuning"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="card-preview-wrap">
-                <img
-                  class="card-preview"
-                  src="assets/projects/yoro-finetuning.png"
-                  alt="yoro-finetuning"
-                />
-                <div class="card-gh-badge">
-                  <svg viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"
-                    />
-                  </svg>
-                  <span class="card-gh-arrow">&#8594;</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span class="tag">Research</span>
-                  <span class="tag">LLMs</span>
-                  <span class="tag">Transformers</span>
-                  <span class="tag">Training</span>
-                  <span class="tag">Inference</span>
-                  <span class="tag">PyTorch</span>
-                  <span class="tag">Fine-Tuning</span>
-                  <span class="tag">Distillation</span>
-                  <span class="tag">Evals</span>
-                </div>
-              </div>
+            <a class="card" href="https://github.com/SergiuDeveloper/yoro-full-pretraining" target="_blank" rel="noopener">
+              <div class="card-head"><h3>YORO: pretraining</h3><i class="fa-brands fa-github"></i></div>
+              <p>You-Only-Reason-Once: an LLM architecture that runs its middle "reasoning" layers once per prompt and reuses them for every generated token, cutting reasoning cost from O(T) to O(1). Pretrained from scratch on 10B tokens with 8&times;H100 and DeepSpeed.</p>
+              <div class="card-tags"><span class="tag">LLM Architecture</span><span class="tag">Pretraining</span><span class="tag">DeepSpeed</span></div>
             </a>
 
-            <a
-              class="card"
-              href="https://github.com/SergiuDeveloper/llm-layer-prefetch"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="card-preview-wrap">
-                <img
-                  class="card-preview"
-                  src="assets/projects/llm-layer-prefetch.png"
-                  alt="llm-layer-prefetch"
-                />
-                <div class="card-gh-badge">
-                  <svg viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"
-                    />
-                  </svg>
-                  <span class="card-gh-arrow">&#8594;</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span class="tag">Research Engineering</span>
-                  <span class="tag">LLMs</span>
-                  <span class="tag">Transformers</span>
-                  <span class="tag">Inference</span>
-                  <span class="tag">PyTorch</span>
-                  <span class="tag">CUDA</span>
-                </div>
-              </div>
+            <a class="card" href="https://github.com/SergiuDeveloper/yoro-finetuning" target="_blank" rel="noopener">
+              <div class="card-head"><h3>YORO: fine-tuning</h3><i class="fa-brands fa-github"></i></div>
+              <p>Brings YORO to an existing model: freezes TinyLlama-1.1B's reasoning block and trains only the small compensating subnets via knowledge distillation, in one parallel pass thanks to a custom teacher-forcing mask.</p>
+              <div class="card-tags"><span class="tag">Distillation</span><span class="tag">Fine-Tuning</span><span class="tag">PyTorch</span></div>
             </a>
 
-            <a
-              class="card"
-              href="https://github.com/SergiuDeveloper/cuda-kernel-verifier"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="card-preview-wrap">
-                <img
-                  class="card-preview"
-                  src="assets/projects/cuda-kernel-verifier.png"
-                  alt="cuda-kernel-verifier"
-                />
-                <div class="card-gh-badge">
-                  <svg viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"
-                    />
-                  </svg>
-                  <span class="card-gh-arrow">&#8594;</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span class="tag">Research Engineering</span>
-                  <span class="tag">LLMs</span>
-                  <span class="tag">Transformers</span>
-                  <span class="tag">Training</span>
-                  <span class="tag">Inference</span>
-                  <span class="tag">PyTorch</span>
-                  <span class="tag">CUDA</span>
-                </div>
-              </div>
+            <a class="card" href="https://github.com/SergiuDeveloper/llm-layer-prefetch" target="_blank" rel="noopener">
+              <div class="card-head"><h3>llm-layer-prefetch</h3><i class="fa-brands fa-github"></i></div>
+              <p>Runs LLMs larger than your GPU's memory by streaming layers from disk through a three-stage pipelined prefetch queue overlapped with compute, with a tuner that finds the fastest configuration for your hardware.</p>
+              <div class="card-tags"><span class="tag">Inference</span><span class="tag">CUDA</span><span class="tag">Systems</span></div>
             </a>
 
-            <a
-              class="card"
-              href="https://github.com/SergiuDeveloper/distributed-llama.cpp"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="card-preview-wrap">
-                <img
-                  class="card-preview"
-                  src="assets/projects/distributed-llama.cpp.png"
-                  alt="distributed-llama.cpp"
-                />
-                <div class="card-gh-badge">
-                  <svg viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"
-                    />
-                  </svg>
-                  <span class="card-gh-arrow">&#8594;</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span class="tag">Research Engineering</span>
-                  <span class="tag">LLMs</span>
-                  <span class="tag">Transformers</span>
-                  <span class="tag">Inference</span>
-                  <span class="tag">llama.cpp</span>
-                  <span class="tag">Distributed Computing</span>
-                </div>
-              </div>
+            <a class="card" href="https://github.com/SergiuDeveloper/cuda-kernel-verifier" target="_blank" rel="noopener">
+              <div class="card-head"><h3>cuda-kernel-verifier</h3><i class="fa-brands fa-github"></i></div>
+              <p>Runtime correctness checks for custom CUDA kernels: one decorator compares outputs with a reference implementation, using outlier-biased sampling to catch edge cases with no impact on the training graph.</p>
+              <div class="card-tags"><span class="tag">CUDA</span><span class="tag">Testing</span><span class="tag">PyTorch</span></div>
             </a>
 
-             <a
-              class="card"
-              href="https://github.com/SergiuDeveloper/self-attention-cuda-kernel-comparison"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="card-preview-wrap">
-                <img
-                  class="card-preview"
-                  src="assets/projects/self-attention-cuda-kernel-comparison.png"
-                  alt="self-attention-cuda-kernel-comparison"
-                />
-                <div class="card-gh-badge">
-                  <svg viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"
-                    />
-                  </svg>
-                  <span class="card-gh-arrow">&#8594;</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span class="tag">Research Engineering</span>
-                  <span class="tag">CUDA</span>
-                  <span class="tag">PyTorch</span>
-                  <span class="tag">Triton</span>
-                  <span class="tag">Numba</span>
-                  <span class="tag">LLMs</span>
-                  <span class="tag">Transformers</span>
-                </div>
-              </div>
+            <a class="card" href="https://github.com/SergiuDeveloper/self-attention-cuda-kernel-comparison" target="_blank" rel="noopener">
+              <div class="card-head"><h3>self-attention kernels</h3><i class="fa-brands fa-github"></i></div>
+              <p>Hand-written CUDA C, Numba and Triton self-attention kernels benchmarked against PyTorch SDPA across sequence lengths, batch sizes and head dimensions.</p>
+              <div class="card-tags"><span class="tag">CUDA</span><span class="tag">Triton</span><span class="tag">Benchmarks</span></div>
             </a>
 
-            <a
-              class="card"
-              href="https://github.com/SergiuDeveloper/mojo-tensor"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="card-preview-wrap">
-                <img
-                  class="card-preview"
-                  src="assets/projects/mojo-tensor.png"
-                  alt="mojo-tensor"
-                />
-                <div class="card-gh-badge">
-                  <svg viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"
-                    />
-                  </svg>
-                  <span class="card-gh-arrow">&#8594;</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span class="tag">Research Engineering</span>
-                  <span class="tag">LLMs</span>
-                  <span class="tag">Transformers</span>
-                  <span class="tag">Training</span>
-                  <span class="tag">Inference</span>
-                  <span class="tag">CUDA</span>
-                  <span class="tag">Automatic Differentiation</span>
-                </div>
-              </div>
+            <a class="card" href="https://github.com/SergiuDeveloper/mojo-tensor" target="_blank" rel="noopener">
+              <div class="card-head"><h3>mojo-tensor</h3><i class="fa-brands fa-github"></i></div>
+              <p>A GPU-accelerated deep learning framework in Mojo: tensors, automatic differentiation and neural network layers, with hand-written GPU kernels for every forward and backward pass.</p>
+              <div class="card-tags"><span class="tag">Mojo</span><span class="tag">Autodiff</span><span class="tag">GPU Kernels</span></div>
+            </a>
+
+            <a class="card" href="https://github.com/SergiuDeveloper/distributed-llama.cpp" target="_blank" rel="noopener">
+              <div class="card-head"><h3>distributed-llama.cpp</h3><i class="fa-brands fa-github"></i></div>
+              <p>Distributed LLM inference: a central server routes OpenAI-compatible requests to llama.cpp nodes, with automatic model distribution, load balancing and mutual TLS.</p>
+              <div class="card-tags"><span class="tag">Distributed Systems</span><span class="tag">llama.cpp</span><span class="tag">Go</span></div>
             </a>
           </div>
         </div>
       </section>
 
       <!-- SKILLS -->
-      <section id="skills" class="section section-alt">
+      <section id="skills" class="section section-alt reveal">
         <div class="container">
           <h2 class="section-title">Skills</h2>
           <div class="skills-grid">
             <div class="skill-group">
               <div class="skill-group-name">Languages</div>
-              <div class="skill-tags">
-                <span class="tag">Python</span>
-                <span class="tag">C</span>
-                <span class="tag">C++</span>
-                <span class="tag">Go</span>
-                <span class="tag">Mojo</span>
-                <span class="tag">Java</span>
-                <span class="tag">JavaScript</span>
-              </div>
+              <div class="skill-tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">Go</span><span class="tag">Mojo</span><span class="tag">Prolog</span><span class="tag">Java</span><span class="tag">JavaScript</span></div>
             </div>
-
             <div class="skill-group">
-              <div class="skill-group-name">DL/ML</div>
-              <div class="skill-tags">
-				<span class="tag">DeepSpeed</span>
-                <span class="tag">PyTorch</span>
-                <span class="tag">Tensorflow</span>
-                <span class="tag">Keras</span>
-                <span class="tag">CUDA</span>
-                <span class="tag">scikit-learn</span>
-              </div>
+              <div class="skill-group-name">DL / ML</div>
+              <div class="skill-tags"><span class="tag">PyTorch</span><span class="tag">DeepSpeed</span><span class="tag">CUDA</span><span class="tag">Triton</span><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">scikit-learn</span></div>
             </div>
-
             <div class="skill-group">
               <div class="skill-group-name">Training</div>
-              <div class="skill-tags">
-                <span class="tag">Pretraining</span>
-                <span class="tag">Distributed Training</span>
-                <span class="tag">PEFT</span>
-                <span class="tag">SFT</span>
-                <span class="tag">RLHF</span>
-                <span class="tag">RLAIF</span>
-                <span class="tag">DPO</span>
-                <span class="tag">GRPO</span>
-                <span class="tag">LoRA</span>
-                <span class="tag">QLoRA</span>
-                <span class="tag">Unsloth</span>
-              </div>
+              <div class="skill-tags"><span class="tag">Pretraining</span><span class="tag">Distributed Training</span><span class="tag">Knowledge Distillation</span><span class="tag">PEFT</span><span class="tag">SFT</span><span class="tag">RLHF</span><span class="tag">RLAIF</span><span class="tag">DPO</span><span class="tag">GRPO</span><span class="tag">LoRA</span><span class="tag">QLoRA</span><span class="tag">Unsloth</span></div>
             </div>
-
             <div class="skill-group">
-              <div class="skill-group-name">GenAI</div>
-              <div class="skill-tags">
-                <span class="tag">Transformers</span>
-                <span class="tag">Diffusers</span>
-                <span class="tag">vLLM</span>
-                <span class="tag">LangChain</span>
-                <span class="tag">LangSmith</span>
-                <span class="tag">LangGraph</span>
-                <span class="tag">LlamaIndex</span>
-                <span class="tag">llama.cpp</span>
-              </div>
+              <div class="skill-group-name">GenAI / Agents</div>
+              <div class="skill-tags"><span class="tag">MCP</span><span class="tag">Transformers</span><span class="tag">Diffusers</span><span class="tag">vLLM</span><span class="tag">LangChain</span><span class="tag">LangSmith</span><span class="tag">LangGraph</span><span class="tag">LlamaIndex</span><span class="tag">llama.cpp</span></div>
             </div>
-
+            <div class="skill-group">
+              <div class="skill-group-name">Neuro-Symbolic</div>
+              <div class="skill-tags"><span class="tag">SWI-Prolog</span><span class="tag">Knowledge Representation</span><span class="tag">Knowledge Bases</span><span class="tag">Logic Programming</span></div>
+            </div>
             <div class="skill-group">
               <div class="skill-group-name">Infrastructure</div>
-              <div class="skill-tags">
-                <span class="tag">Docker</span>
-                <span class="tag">Kubernetes</span>
-                <span class="tag">AWS</span>
-                <span class="tag">GCP</span>
-                <span class="tag">Azure</span>
-                <span class="tag">CDK</span>
-                <span class="tag">Terraform</span>
-              </div>
+              <div class="skill-tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Azure</span><span class="tag">CDK</span><span class="tag">Terraform</span></div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">Education</h2>
+          <div class="edu-grid">
+            <article class="edu-item">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">M.S. in Computer Science</h3>
+                  <div class="timeline-company">"Alexandru Ioan Cuza" University of Iasi &middot; maximum thesis grade</div>
+                </div>
+                <span class="timeline-date">2021 - 2023</span>
+              </div>
+              <p class="edu-thesis">
+                <b>Efficient Deep Single-Image Super-Resolution on Mobile Devices</b>, supervised by Prof. Dr. Radu Timofte.
+                Deep learning methods for fast super-resolution on phones at &times;2, &times;3 and &times;4, optimized for PSNR and
+                perceptual loss, using shallow but wide architectures to make the most of GPU parallelism.
+              </p>
+            </article>
+            <article class="edu-item">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">B.S. in Computer Science</h3>
+                  <div class="timeline-company">"Alexandru Ioan Cuza" University of Iasi &middot; maximum thesis grade</div>
+                </div>
+                <span class="timeline-date">2017 - 2021</span>
+              </div>
+              <p class="edu-thesis">
+                <b>Resource Streaming using a Peer-to-Peer Architecture</b>, supervised by Prof. Dr. Lenuta Alboaie.
+                A decentralized streaming framework with no imposed hierarchy and no single point of failure, built on
+                locality-aware distributed hash tables and a custom epidemic protocol.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
       <!-- CERTIFICATIONS -->
-      <section id="certifications" class="section">
+      <section id="certifications" class="section section-alt reveal">
         <div class="container">
           <h2 class="section-title">Certifications</h2>
           <div class="cert-grid">
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/HF/LLM%20Course/hf_llm_3.webp" alt="LLM Course" />
-              <div class="cert-info">
-                <div class="cert-name">LLM Course</div>
-                <div class="cert-issuer">Hugging Face</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/HF/Post%20Training%20Course/hf_post_training_3.webp" alt="LLM Post Training Course" />
-              <div class="cert-info">
-                <div class="cert-name">LLM Post Training Course</div>
-                <div class="cert-issuer">Hugging Face</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/DeepLearning.AI/deep-learning-specialization.png" alt="Deep Learning Specialization" />
-              <div class="cert-info">
-                <div class="cert-name">Deep Learning Specialization</div>
-                <div class="cert-issuer">DeepLearning.AI</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/DeepLearning.AI/machine-learning-specialization.png" alt="Machine Learning Specialization" />
-              <div class="cert-info">
-                <div class="cert-name">Machine Learning Specialization</div>
-                <div class="cert-issuer">DeepLearning.AI, Stanford Online</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/DeepLearning.AI/mathematics-for-machine-learning-and-data-science-speclialization.png" alt="Mathematics for Machine Learning and Data Science Specialization" />
-              <div class="cert-info">
-                <div class="cert-name">Mathematics for Machine Learning and Data Science</div>
-                <div class="cert-issuer">DeepLearning.AI, Serrano Academy</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/DeepLearning.AI/pytorch-for-deep-learning-specialization.png" alt="PyTorch for Deep Learning Specialization" />
-              <div class="cert-info">
-                <div class="cert-name">PyTorch for Deep Learning Specialization</div>
-                <div class="cert-issuer">DeepLearning.AI</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/DeepLearning.AI/tensorflow-developer-professional-certificate.png" alt="TensorFlow Developer Professional Certificate" />
-              <div class="cert-info">
-                <div class="cert-name">TensorFlow Developer Professional Certificate</div>
-                <div class="cert-issuer">DeepLearning.AI</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/HF/Agents%20Course/hf_agents_1.webp" alt="AI Agents Course" />
-              <div class="cert-info">
-                <div class="cert-name">AI Agents Course</div>
-                <div class="cert-issuer">Hugging Face</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/HF/MCP%20Course/hf_mcp_3.webp" alt="AI Agents MCP Course" />
-              <div class="cert-info">
-                <div class="cert-name">AI Agents MCP Course</div>
-                <div class="cert-issuer">Hugging Face</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/DeepLearning.AI/generative-ai-for-software-development-specialization.png" alt="Generative AI for Software Development Specialization" />
-              <div class="cert-info">
-                <div class="cert-name">Generative AI for Software Development</div>
-                <div class="cert-issuer">DeepLearning.AI</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/DeepLearning.AI/data-engineering.png" alt="Generative AI for Software Development Specialization" />
-              <div class="cert-info">
-                <div class="cert-name">Data Engineering Specialization</div>
-                <div class="cert-issuer">DeepLearning.AI, Amazon Web Services</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/DeepLearning.AI/data-analytics-specialization.png" alt="Data Analytics Specialization" />
-              <div class="cert-info">
-                <div class="cert-name">Data Analytics Specialization</div>
-                <div class="cert-issuer">DeepLearning.AI</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/DeepLearning.AI/ai-for-good-specialization.png" alt="AI for Good Specialization" />
-              <div class="cert-info">
-                <div class="cert-name">AI for Good Specialization</div>
-                <div class="cert-issuer">DeepLearning.AI</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/aws.png" alt="AWS Partner: Technical Certification" />
-              <div class="cert-info">
-                <div class="cert-name">AWS Partner: Technical</div>
-                <div class="cert-issuer">Amazon Web Services</div>
-              </div>
-            </div>
-
-            <div class="cert-card">
-              <img class="cert-img" src="assets/certifications/oracle.png" alt="Database Design and Programming with SQL Certification" />
-              <div class="cert-info">
-                <div class="cert-name">Database Design and Programming with SQL</div>
-                <div class="cert-issuer">Oracle</div>
-              </div>
-            </div>
-
+            <a class="cert-card" href="assets/certifications/HF/LLM%20Course/hf_llm_3.webp" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/HF/LLM%20Course/hf_llm_3.webp" alt="" /><div class="cert-info"><div class="cert-name">LLM Course</div><div class="cert-issuer">Hugging Face</div></div></a>
+            <a class="cert-card" href="assets/certifications/HF/Post%20Training%20Course/hf_post_training_3.webp" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/HF/Post%20Training%20Course/hf_post_training_3.webp" alt="" /><div class="cert-info"><div class="cert-name">LLM Post Training Course</div><div class="cert-issuer">Hugging Face</div></div></a>
+            <a class="cert-card" href="assets/certifications/DeepLearning.AI/deep-learning-specialization.png" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/DeepLearning.AI/deep-learning-specialization.png" alt="" /><div class="cert-info"><div class="cert-name">Deep Learning Specialization</div><div class="cert-issuer">DeepLearning.AI</div></div></a>
+            <a class="cert-card" href="assets/certifications/DeepLearning.AI/machine-learning-specialization.png" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/DeepLearning.AI/machine-learning-specialization.png" alt="" /><div class="cert-info"><div class="cert-name">Machine Learning Specialization</div><div class="cert-issuer">DeepLearning.AI, Stanford Online</div></div></a>
+            <a class="cert-card" href="assets/certifications/DeepLearning.AI/mathematics-for-machine-learning-and-data-science-speclialization.png" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/DeepLearning.AI/mathematics-for-machine-learning-and-data-science-speclialization.png" alt="" /><div class="cert-info"><div class="cert-name">Mathematics for ML and Data Science</div><div class="cert-issuer">DeepLearning.AI, Serrano Academy</div></div></a>
+            <a class="cert-card" href="assets/certifications/DeepLearning.AI/pytorch-for-deep-learning-specialization.png" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/DeepLearning.AI/pytorch-for-deep-learning-specialization.png" alt="" /><div class="cert-info"><div class="cert-name">PyTorch for Deep Learning</div><div class="cert-issuer">DeepLearning.AI</div></div></a>
+            <a class="cert-card" href="assets/certifications/DeepLearning.AI/tensorflow-developer-professional-certificate.png" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/DeepLearning.AI/tensorflow-developer-professional-certificate.png" alt="" /><div class="cert-info"><div class="cert-name">TensorFlow Developer Professional Certificate</div><div class="cert-issuer">DeepLearning.AI</div></div></a>
+            <a class="cert-card" href="assets/certifications/HF/Agents%20Course/hf_agents_1.webp" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/HF/Agents%20Course/hf_agents_1.webp" alt="" /><div class="cert-info"><div class="cert-name">AI Agents Course</div><div class="cert-issuer">Hugging Face</div></div></a>
+            <a class="cert-card" href="assets/certifications/HF/MCP%20Course/hf_mcp_3.webp" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/HF/MCP%20Course/hf_mcp_3.webp" alt="" /><div class="cert-info"><div class="cert-name">AI Agents MCP Course</div><div class="cert-issuer">Hugging Face</div></div></a>
+            <a class="cert-card" href="assets/certifications/DeepLearning.AI/generative-ai-for-software-development-specialization.png" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/DeepLearning.AI/generative-ai-for-software-development-specialization.png" alt="" /><div class="cert-info"><div class="cert-name">Generative AI for Software Development</div><div class="cert-issuer">DeepLearning.AI</div></div></a>
+            <a class="cert-card" href="assets/certifications/DeepLearning.AI/data-engineering.png" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/DeepLearning.AI/data-engineering.png" alt="" /><div class="cert-info"><div class="cert-name">Data Engineering Specialization</div><div class="cert-issuer">DeepLearning.AI, Amazon Web Services</div></div></a>
+            <a class="cert-card" href="assets/certifications/DeepLearning.AI/data-analytics-specialization.png" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/DeepLearning.AI/data-analytics-specialization.png" alt="" /><div class="cert-info"><div class="cert-name">Data Analytics Specialization</div><div class="cert-issuer">DeepLearning.AI</div></div></a>
+            <a class="cert-card" href="assets/certifications/DeepLearning.AI/ai-for-good-specialization.png" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/DeepLearning.AI/ai-for-good-specialization.png" alt="" /><div class="cert-info"><div class="cert-name">AI for Good Specialization</div><div class="cert-issuer">DeepLearning.AI</div></div></a>
+            <a class="cert-card" href="assets/certifications/aws.png" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/aws.png" alt="" /><div class="cert-info"><div class="cert-name">AWS Partner: Technical</div><div class="cert-issuer">Amazon Web Services</div></div></a>
+            <a class="cert-card" href="assets/certifications/oracle.png" target="_blank" rel="noopener"><img class="cert-img" loading="lazy" src="assets/certifications/oracle.png" alt="" /><div class="cert-info"><div class="cert-name">Database Design and Programming with SQL</div><div class="cert-issuer">Oracle</div></div></a>
           </div>
         </div>
       </section>
 
       <!-- CONTACT -->
-      <section id="contact" class="section section-alt">
-        <div class="container contact-container">
+      <section id="contact" class="section reveal">
+        <div class="container">
           <h2 class="section-title">Contact</h2>
+          <p class="contact-lead">
+            Happy to talk about AI safety, neuro-symbolic AI, research collaborations and engineering.
+
+          </p>
           <div class="contact-links">
             <a id="contact-email" class="contact-item">
+              <i class="fa-regular fa-envelope"></i>
               <span class="contact-label">Email</span>
               <span id="contact-email-value" class="contact-value"></span>
             </a>
-            <a
-              id="contact-linkedin"
-              target="_blank"
-              rel="noopener"
-              class="contact-item"
-            >
+            <a id="contact-linkedin" target="_blank" rel="noopener" class="contact-item">
+              <i class="fa-brands fa-linkedin"></i>
               <span class="contact-label">LinkedIn</span>
               <span id="contact-linkedin-value" class="contact-value"></span>
             </a>
-            <a
-              id="contact-calendly"
-              target="_blank"
-              rel="noopener"
-              class="contact-item"
-            >
-              <span class="contact-label">Calendly</span>
+            <a id="contact-x" target="_blank" rel="noopener" class="contact-item">
+              <i class="fa-brands fa-x-twitter"></i>
+              <span class="contact-label">X</span>
+              <span id="contact-x-value" class="contact-value"></span>
+            </a>
+            <a id="contact-calendly" target="_blank" rel="noopener" class="contact-item">
+              <i class="fa-regular fa-calendar"></i>
+              <span class="contact-label">Book a call</span>
               <span id="contact-calendly-value" class="contact-value"></span>
             </a>
           </div>
@@ -830,10 +549,9 @@ Joint Drafter-Target Training</a
     </main>
 
     <footer class="footer">
-      <div class="container">
-        <p>
-          &copy; <span id="footer-year"></span> <span id="footer-name"></span>
-        </p>
+      <div class="container footer-inner">
+        <p>&copy; <span id="footer-year"></span> Sergiu Nistor</p>
+        <a href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
       </div>
     </footer>
 
@@ -842,58 +560,93 @@ Joint Drafter-Target Training</a
       // SITE CONFIG - edit only this section
       // ============================================================
       const CONFIG = {
-        name: "Sergiu Nistor",
         email: "sergiunistor.info@gmail.com",
         linkedin: "https://www.linkedin.com/in/sergiu-nistor/",
-		scholar: "https://scholar.google.com/citations?user=jy6BWNoAAAAJ",
+        scholar: "https://scholar.google.com/citations?user=jy6BWNoAAAAJ",
         github: "https://github.com/SergiuDeveloper/",
         calendly: "https://calendly.com/sergiunistor/30min",
         blog: "https://sergiunistor.substack.com/",
+        x: "https://x.com/sergiunistor_ai",
       };
       // ============================================================
 
-      // Name
-      document.getElementById("page-title").textContent =
-        CONFIG.name + " - Independent AI Researcher";
-      document.getElementById("about-name").textContent = CONFIG.name;
-      document.getElementById("footer-name").textContent = CONFIG.name;
+      const $ = (id) => document.getElementById(id);
+      $("link-email").href = "mailto:" + CONFIG.email;
+      $("link-linkedin").href = CONFIG.linkedin;
+      $("link-calendly").href = CONFIG.calendly;
+      $("link-scholar").href = CONFIG.scholar;
+      $("link-blog").href = CONFIG.blog;
+      $("link-github").href = CONFIG.github;
+      $("link-x").href = CONFIG.x;
+      $("contact-x").href = CONFIG.x;
+      $("contact-x-value").textContent = "@" + CONFIG.x.split("/").pop();
 
-      // About links
-      document.getElementById("link-email").href = "mailto:" + CONFIG.email;
-      document.getElementById("link-linkedin").href = CONFIG.linkedin;
-      document.getElementById("link-calendly").href = CONFIG.calendly;
-	  document.getElementById("link-scholar").href = CONFIG.scholar;
-      document.getElementById("link-blog").href = CONFIG.blog;
-      document.getElementById("link-github").href = CONFIG.github;
+      $("contact-email").href = "mailto:" + CONFIG.email;
+      $("contact-email-value").textContent = CONFIG.email;
+      $("contact-linkedin").href = CONFIG.linkedin;
+      $("contact-linkedin-value").textContent = CONFIG.linkedin.replace("https://www.", "").replace(/\/$/, "");
+      $("contact-calendly").href = CONFIG.calendly;
+      $("contact-calendly-value").textContent = CONFIG.calendly.replace("https://", "");
 
-      // Contact section (email + linkedin only)
-      document.getElementById("contact-email").href = "mailto:" + CONFIG.email;
-      document.getElementById("contact-email-value").textContent = CONFIG.email;
-      document.getElementById("contact-linkedin").href = CONFIG.linkedin;
-      document.getElementById("contact-linkedin-value").textContent =
-        CONFIG.linkedin.replace("https://", "");
-      document.getElementById("contact-calendly").href = CONFIG.calendly;
-      document.getElementById("contact-calendly-value").textContent =
-        CONFIG.calendly.replace("https://", "");
+      $("footer-year").textContent = new Date().getFullYear();
 
-      // Footer year
-      document.getElementById("footer-year").textContent =
-        new Date().getFullYear();
+      // Light / dark mode
+      document.querySelector(".theme-toggle").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+      });
 
-      // Mobile nav toggle
+      // Mobile nav
       const toggle = document.querySelector(".nav-toggle");
       const navLinks = document.querySelector(".nav-links");
-      const mainEl = document.querySelector("main");
       toggle.addEventListener("click", () => {
-        navLinks.classList.toggle("open");
-        mainEl.classList.toggle("nav-open");
+        const open = navLinks.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", open);
       });
-      navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
+      navLinks.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
           navLinks.classList.remove("open");
-          mainEl.classList.remove("nav-open");
-        });
+          toggle.setAttribute("aria-expanded", "false");
+        })
+      );
+
+      // Navbar shadow on scroll
+      const navbar = document.querySelector(".navbar");
+      const onScroll = () => navbar.classList.toggle("scrolled", window.scrollY > 8);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Highlight the current section in the nav
+      const links = [...navLinks.querySelectorAll("a")];
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+            }
+          });
+        },
+        { rootMargin: "-45% 0px -50% 0px" }
+      );
+      links.forEach((l) => {
+        const s = document.querySelector(l.getAttribute("href"));
+        if (s) sectionObserver.observe(s);
       });
+
+      // Fade sections in as they scroll into view
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              revealObserver.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
     </script>
   </body>
 </html>
