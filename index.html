@@ -14,7 +14,7 @@
     <title>Sergiu Nistor - Senior Software Engineer &amp; AI Researcher</title>
     <meta
       name="description"
-      content="Sergiu Nistor - Senior software engineer (ex-Amazon) and AI researcher working on AI safety and neuro-symbolic AI. Creator of OpenAristotle, an open, fully symbolic knowledge base for verifiable AI reasoning."
+      content="Sergiu Nistor - Senior software engineer (ex-Amazon) and AI researcher working on AI safety and neuro-symbolic AI. Creator of the Agent Knowledge Protocol (AKP) and OpenAristotle: proved, cited answers for AI agents."
     />
     <meta property="og:title" content="Sergiu Nistor - Senior Software Engineer & AI Researcher" />
     <meta
@@ -34,7 +34,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-    <link rel="stylesheet" href="style.css?v=4c3fd8a0" />
+    <link rel="stylesheet" href="style.css?v=c88de71f" />
 
     <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
@@ -144,6 +144,56 @@
           </div>
           <div class="hero-photo">
             <img src="assets/personal-photo.png" alt="Sergiu Nistor" />
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED: AGENT KNOWLEDGE PROTOCOL -->
+      <section class="section featured-section reveal">
+        <div class="container">
+          <div class="featured">
+            <div class="featured-head">
+              <span class="featured-label"><i class="fa-solid fa-bolt"></i> New open protocol</span>
+              <h2>Agent Knowledge Protocol (AKP)</h2>
+              <p class="featured-tagline">LLMs hallucinate. Proofs don't.</p>
+            </div>
+            <p class="featured-desc">
+              <b>One search engine for AI agents</b> over many independent knowledge providers. An agent sends one logical
+              query; AKP asks every provider that covers it and joins their facts into a single Prolog proof, even when no
+              single provider holds them all. Every answer is <b>proved from facts</b>, and every fact is
+              <b>cited to the provider that served it</b>. No proof, no answer.
+            </p>
+            <div class="featured-steps">
+              <div class="step"><h3><i class="fa-solid fa-magnifying-glass"></i> Ask</h3><p>The agent sends one Prolog query over MCP or HTTP</p></div>
+              <div class="step"><h3><i class="fa-solid fa-route"></i> Route</h3><p>The engine asks the providers that cover it, in parallel</p></div>
+              <div class="step"><h3><i class="fa-solid fa-diagram-project"></i> Prove</h3><p>Facts from different providers join into one proof</p></div>
+              <div class="step"><h3><i class="fa-solid fa-quote-right"></i> Cite</h3><p>Every fact names its provider and source document</p></div>
+            </div>
+            <ul class="featured-points">
+              <li><i class="fa-solid fa-check"></i> Conflicting facts are settled by the engine before they reach the agent</li>
+              <li><i class="fa-solid fa-check"></i> Anyone can run a provider and earn a public trust score</li>
+              <li><i class="fa-solid fa-check"></i> Open source: the spec, the provider kit and the agent skills</li>
+              <li><i class="fa-solid fa-check"></i> Grew out of OpenAristotle, the network's first provider</li>
+            </ul>
+            <div class="card-tags">
+              <span class="tag">Open Protocol</span>
+              <span class="tag">Neuro-Symbolic AI</span>
+              <span class="tag">AI Safety</span>
+              <span class="tag">AI Agents</span>
+              <span class="tag">Prolog</span>
+              <span class="tag">MCP</span>
+            </div>
+            <div class="featured-actions">
+              <a class="btn btn-primary" href="https://agent-knowledge-protocol.com" target="_blank" rel="noopener"
+                ><i class="fa-solid fa-globe"></i> agent-knowledge-protocol.com</a
+              >
+              <a class="btn" href="https://github.com/SergiuDeveloper/agent-knowledge-protocol" target="_blank" rel="noopener"
+                ><i class="fa-brands fa-github"></i> Source</a
+              >
+              <a class="btn" href="https://agent-knowledge-protocol.com/connect" target="_blank" rel="noopener"
+                ><i class="fa-solid fa-plug"></i> Connect your agent</a
+              >
+            </div>
           </div>
         </div>
       </section>
@@ -296,7 +346,7 @@
                 <span class="timeline-date">2025 - Present</span>
               </div>
               <ul class="timeline-desc">
-                <li><b><a href="assets/publications/Towards_Fully_Symbolic_Reasoning_and_Knowledge_Representation.pdf" target="_blank" rel="noopener">Towards Fully Symbolic Knowledge Representation and Reasoning with Large Language Models</a>:</b> a fully symbolic pipeline in which LLMs only translate (a corpus into a Prolog knowledge base, each question into a query), so every answer is a proof traceable to source facts. 0.97 F1 on held-out questions vs 0.86 for RAG; the representation itself is learned. The basis of <a href="https://open-aristotle.com" target="_blank" rel="noopener">OpenAristotle</a></li>
+                <li><b><a href="assets/publications/Towards_Fully_Symbolic_Reasoning_and_Knowledge_Representation.pdf" target="_blank" rel="noopener">Towards Fully Symbolic Knowledge Representation and Reasoning with Large Language Models</a>:</b> a fully symbolic pipeline in which LLMs only translate (a corpus into a Prolog knowledge base, each question into a query), so every answer is a proof traceable to source facts. 0.97 F1 on held-out questions vs 0.86 for RAG; the representation itself is learned. The basis of <a href="https://agent-knowledge-protocol.com" target="_blank" rel="noopener">AKP</a> and <a href="https://open-aristotle.com" target="_blank" rel="noopener">OpenAristotle</a></li>
                 <li><b><a href="assets/publications/DEX.pdf" target="_blank" rel="noopener">DEX: Data-Emergent Experts</a></b> <span class="venue">AAAI 2027 DiMiGenAIS Workshop &middot; Romania AI Days 2026</span><br />A dense MoE-style architecture whose experts follow meaning clusters of the training corpus, so a capability can be removed on demand while retained knowledge is preserved</li>
                 <li><b><a href="assets/publications/ReViB.pdf" target="_blank" rel="noopener">ReViB: Recovered Visual Bias Contrastive Decoding</a></b> <span class="venue">EMNLP 2026 UncertaiNLP Workshop</span><br />A training-free method that reconstructs a vision-language model's visual bias in image space via unCLIP and subtracts it while decoding, reducing object and attribute hallucinations</li>
                 <li><b><a href="assets/publications/LUCiD.pdf" target="_blank" rel="noopener">LUCiD: Learned Unilayer Contrastive Decoding</a></b> <span class="venue">AAAI 2027 SPF-LLM Workshop</span><br />A single lightweight probe on one middle layer, reusing the frozen LM head, yields a premature distribution that is contrasted with the final layer under a learned gate to reduce LLM hallucinations</li>
@@ -373,6 +423,12 @@
         <div class="container">
           <h2 class="section-title">Open Source</h2>
           <div class="card-grid">
+            <a class="card card-wide" href="https://github.com/SergiuDeveloper/agent-knowledge-protocol" target="_blank" rel="noopener">
+              <div class="card-head"><h3>Agent Knowledge Protocol (AKP)</h3><i class="fa-brands fa-github"></i></div>
+              <p>One search engine for AI agents over many independent knowledge providers. Facts from different providers join into one Prolog proof, and every fact is cited to the provider that served it. Spec, provider kit and agent skills included.</p>
+              <div class="card-tags"><span class="tag">Open Protocol</span><span class="tag">Neuro-Symbolic AI</span><span class="tag">AI Agents</span><span class="tag">MCP</span></div>
+            </a>
+
             <a class="card card-wide" href="https://github.com/SergiuDeveloper/OpenAristotle" target="_blank" rel="noopener">
               <div class="card-head"><h3>OpenAristotle</h3><i class="fa-brands fa-github"></i></div>
               <p>Open, fully symbolic knowledge base for verifiable AI reasoning. LLM agents turn Wikipedia into logical facts; SWI-Prolog derives every answer and traces it to its source. API and MCP server included.</p>
